@@ -1,0 +1,18 @@
+name = "portfolio-chat"
+main = "index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+# Comma-separated list of sites allowed to call this worker.
+# Add your real domain once deployed, e.g. "https://yourname.pages.dev"
+ALLOWED_ORIGINS = "http://localhost:5173,https://yourname.pages.dev"
+
+# Real rate limiter: 10 requests per minute per visitor IP.
+# (Check Cloudflare's current "Rate Limiting binding" docs if wrangler rejects this syntax.)
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+# Add the Groq key as a secret. It never goes in this file:
+#   npx wrangler secret put GROQ_API_KEY
